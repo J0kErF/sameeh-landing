@@ -1,103 +1,177 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { useEffect, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import Image from "next/image"
+
+const translations = {
+  he: {
+    logoAlt: "סמיח מזגנים לוגו",
+    heroTitle: "סמיח מזגנים – מומחים במזגני רכב מאז 2015",
+    heroText:
+      "פתרונות מיזוג לרכב פרטי, אוטובוסים וציוד כבד. שירותים בפריסה ארצית, אמינות, מהירות ומקצוענות – זה הסיפור שלנו.",
+    servicesTitle: "השירותים שלנו",
+    services: [
+      "התקנת מערכות מזגנים",
+      "תיקון תקלות",
+      "החלפת פילטרים",
+      "תחזוקה תקופתית",
+      "מילוי גז",
+      "שירותים עונתיים",
+      "תיקונים בשטח לציוד כבד ואוטובוסים"
+    ],
+    aboutTitle: "עלינו",
+    aboutText:
+      "סמיח מזגנים הוא עסק מוביל הפועל מאז 2015 בעראבה ומספק שירותים מקצועיים לכל סוגי הרכב, כולל ציוד כבד ואוטובוסים. עם ניסיון מצטבר של למעלה מ־30 שנה, אנו מבטיחים ללקוחותינו מענה מהיר, שירות אמין, פתרונות בהתאמה אישית ואחריות מלאה בתיאום מראש.",
+    contactTitle: "📞 בקשת שירות או הצעת מחיר",
+    contactText:
+      "לקבלת שירות מיידי או הצעת מחיר מהירה – ניתן ליצור קשר טלפוני או לשלוח הודעה בוואטסאפ.",
+    contactNote:
+      "זמינים לשירותך בכל הארץ – לרכב פרטי, משאיות, אוטובוסים וציוד כבד.",
+    contactWhatsapp: "📲 שלח וואטסאפ עכשיו",
+    contactCall: "📞 חייג עכשיו",
+    locationTitle: "📍 איך מגיעים אלינו?",
+    locationText: "כביש 804 מול תחנת דלק יעד, עראבה | שירותי שטח לכל הארץ",
+    waze: "📍 נווט עם Waze",
+    gmaps: "פתח ב-Google Maps"
+  },
+  en: {
+    logoAlt: "Samih AC Logo",
+    heroTitle: "Samih AC – Experts in Vehicle Air Conditioning Since 2015",
+    heroText:
+      "AC solutions for private cars, buses, and heavy equipment. Nationwide service with honesty, speed, and professionalism.",
+    servicesTitle: "Our Services",
+    services: [
+      "AC System Installation",
+      "Fault Diagnosis",
+      "Filter Replacement",
+      "Routine Maintenance",
+      "Gas Refill",
+      "Seasonal Services",
+      "On-site Repairs for Heavy Equipment and Buses"
+    ],
+    aboutTitle: "About Us",
+    aboutText:
+      "Samih AC has been serving Israel since 2015 from our garage in Arraba. With over 30 years of hands-on experience, we provide fast, reliable, and professional service for all vehicle types including heavy-duty and buses.",
+    contactTitle: "📞 Service Request or Price Quote",
+    contactText:
+      "For fast service or a price quote – call us directly or send a message on WhatsApp.",
+    contactNote:
+      "We serve all of Israel – cars, trucks, buses, and heavy machinery.",
+    contactWhatsapp: "📲 Message on WhatsApp",
+    contactCall: "📞 Call Now",
+    locationTitle: "📍 How to Reach Us?",
+    locationText: "Route 804, opposite Yaad gas station – Arraba | On-site service nationwide",
+    waze: "📍 Navigate with Waze",
+    gmaps: "Open in Google Maps"
+  }
+}
+
+export default function HomePage() {
+  const [lang, setLang] = useState<"he" | "en">("he")
+
+  useEffect(() => {
+    const stored = localStorage.getItem("lang") as "he" | "en" | null
+    if (stored) setLang(stored)
+  }, [])
+
+  const t = translations[lang]
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <div className="space-y-20 text-right">
+      {/* Hero Section */}
+      <section className="text-center flex flex-col items-center px-4">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+          src="/logo.png"
+          alt={t.logoAlt}
+          width={140}
+          height={140}
+          className="mb-4"
         />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+        <h1 className="text-4xl md:text-5xl font-bold text-blue-800 mb-2">{t.heroTitle}</h1>
+        <p className="text-lg text-gray-700 max-w-xl">{t.heroText}</p>
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+      {/* Services Overview */}
+      <section className="bg-gray-50 py-12 px-4 md:px-12 lg:px-32 rounded-xl">
+        <h2 className="text-3xl font-semibold mb-8 text-blue-700 text-center">{t.servicesTitle}</h2>
+        <div className="grid md:grid-cols-3 gap-6 text-gray-800">
+          {t.services.map((service, index) => (
+            <div
+              key={index}
+              className="bg-white p-4 rounded-lg shadow text-center text-sm md:text-base"
+            >
+              {service}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="px-4 md:px-12 lg:px-32 text-gray-700">
+        <h2 className="text-3xl font-semibold mb-4 text-blue-700">{t.aboutTitle}</h2>
+        <p className="leading-8">{t.aboutText}</p>
+      </section>
+
+      {/* Contact Section */}
+      <section className="bg-blue-50 p-6 rounded-xl shadow-sm mx-4 md:mx-12 lg:mx-32 text-center">
+        <h2 className="text-3xl font-bold mb-6 text-blue-800">{t.contactTitle}</h2>
+        <p className="text-gray-700 mb-6 text-lg">{t.contactText}</p>
+        <div className="flex flex-col md:flex-row justify-center items-center gap-4">
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://wa.me/972525332401"
             target="_blank"
             rel="noopener noreferrer"
+            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg text-lg shadow-md transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
+            {t.contactWhatsapp}
           </a>
           <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="tel:0525332401"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-lg shadow-md transition"
           >
-            Read our docs
+            {t.contactCall}
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <p className="text-sm text-gray-500 mt-4">{t.contactNote}</p>
+      </section>
+
+      {/* Location Section */}
+      <section className="px-4 md:px-12 lg:px-32">
+        <h2 className="text-3xl font-semibold mb-4 text-blue-700">{t.locationTitle}</h2>
+        <p className="text-gray-700 mb-4">{t.locationText}</p>
+        <div className="w-full h-[350px] mb-4">
+          <iframe
+            title="Google Maps - Samih AC"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.3409875890293!2d35.33354167609962!3d32.861202171598245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151c37ff36741d8d%3A0xc4e2c09b39eeafa9!2z15nXkdeZINeV15DXkNeZ15nXnNeV15nXqA!5e0!3m2!1sen!2sil!4v1718205120000!5m2!1sen!2sil"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            allowFullScreen
+            className="rounded-lg border"
+          ></iframe>
+        </div>
+        <div className="flex flex-col md:flex-row gap-4">
+          <a
+            href="https://www.waze.com/he/live-map/directions/%D7%A1%D7%9E%D7%99%D7%97-%D7%9E%D7%96%D7%92%D7%A0%D7%99%D7%9D-804-%D7%A2%D7%A8%D7%90%D7%91%D7%94?to=place.w.23134537.231607510.278916"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button className="w-full md:w-auto">{t.waze}</Button>
+          </a>
+          <a
+            href="https://www.google.com/maps/place/%D7%A1%D7%9E%D7%99%D7%97+%D7%9E%D7%96%D7%92%D7%A0%D7%99%D7%9D%E2%80%AD/@32.8612033,35.335473,19z/data=!3m1!4b1!4m6!3m5!1s0x151c37ff36741d8d:0xc4e2c09b39eeafa9!8m2!3d32.8612022!4d35.3361167!16s%2Fg%2F11rsf3p893?entry=ttu&g_ep=EgoyMDI1MDYwOS4xIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button variant="outline" className="w-full md:w-auto">
+              {t.gmaps}
+            </Button>
+          </a>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
